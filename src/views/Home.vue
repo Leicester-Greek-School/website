@@ -1,5 +1,6 @@
 <template>
   <div class="home">
+    <SeasonalNotice :notices="homeNotices" @closed="heading?.focus({ preventScroll: true })" />
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="hero-overlay"></div>
@@ -7,7 +8,7 @@
         <div class="row justify-content-center py-5">
           <div class="col-lg-8 col-xl-7">
             <div class="hero-text-wrapper">
-              <h1 class="hero-title">Welcome to Leicester Greek School</h1>
+              <h1 ref="heading" class="hero-title" tabindex="-1">Welcome to Leicester Greek School</h1>
               <p class="hero-subtitle">Saint Nicholas and Xenophon</p>
               <div class="hero-cta-buttons">
                 <router-link to="/register" class="btn btn-primary btn-lg">
@@ -88,6 +89,14 @@
     </section>
   </div>
 </template>
+
+<script setup>
+import { ref } from 'vue';
+import SeasonalNotice from '../components/SeasonalNotice.vue';
+import { homeNotices } from '../data/homeNotices';
+
+const heading = ref(null);
+</script>
 
 <style scoped>
 .home {
